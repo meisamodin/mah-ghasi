@@ -1,12 +1,12 @@
 {
- "versionCode": 1029,
- "versionName": "v132",
- "apk": "https://github.com/meisamodin/mah-ghasi/releases/download/apk-1029/LunarCycle.apk",
+ "versionCode": 1030,
+ "versionName": "v133",
+ "apk": "https://github.com/meisamodin/mah-ghasi/releases/download/apk-1030/LunarCycle.apk",
  "mirrors": [
   "https://cdn.jsdelivr.net/gh/meisamodin/mah-ghasi@dl/LunarCycle.apk",
   "https://raw.githubusercontent.com/meisamodin/mah-ghasi/dl/LunarCycle.apk"
  ],
- "notes": "سنجش خونریزی سنگین (امتیاز PBAC) با راهنمای وقت مراجعه به پزشک\nانبار نوار و تامپون: اگه برای پریود بعدی کم داشته باشی ۳ روز قبلش خبرت می‌کنه\nیادداشت برای پریود بعدی: روز اول پریود به‌صورت اعلان نشونت می‌ده\nدقت پیش‌بینی من: پیش‌بینی‌ها در هر دوره چند روز اختلاف داشتن\nمرور سال من: خلاصه‌ی ۱۲ ماه اخیر با امکان اشتراک‌گذاری",
+ "notes": "چی کمکم کرد؟ ثبت راه‌های کاهش درد و رتبه‌بندی بر اساس امتیاز خودت\nکی تست بارداری بدم؟ زودترین روز قابل اعتماد تست خانگی و تست خون\nمقایسه‌ی چرخه‌ها: چند دوره‌ی اخیر روز به روز کنار هم\nکیف پریود: چک‌لیست وسایل لازم برای مدرسه، دانشگاه، کار و سفر\nچکاپ‌های من: پاپ‌اسمیر، معاینه‌ی زنان، آزمایش خون و… با یادآوری موعد بعدی\nحرکات کاهش درد پریود: برنامه‌ی ۵ دقیقه‌ای کششی با تایمر",
  "force": true,
- "size": 2866204
+ "size": 2872796
 }
