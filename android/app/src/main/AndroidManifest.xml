@@ -42,6 +42,12 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/lc_widget" />
         </receiver>
+        <receiver android:name=".LCWidgetWide" android:exported="true" android:label="Lunar cycle — پهن">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/lc_widget_wide" />
+        </receiver>
         <receiver android:name=".BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

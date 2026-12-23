@@ -461,6 +461,7 @@ public class MainActivity extends Activity {
     void checkUpdate(final boolean manual) {
         SharedPreferences sp = getSharedPreferences("mg", MODE_PRIVATE);
         if (!manual && System.currentTimeMillis() - sp.getLong("lastCheck", 0) < 60 * 1000L) return;
+        if (!manual && (dlBusy || System.currentTimeMillis() - sp.getLong("instAt", 0) < 3 * 60 * 1000L)) return; // an update is downloading or the installer is open
         sp.edit().putLong("lastCheck", System.currentTimeMillis()).apply();
         if (manual) toast("در حال بررسی نسخه‌ی جدید…");
         new Thread(() -> {
@@ -500,21 +501,34 @@ public class MainActivity extends Activity {
         ui.post(() -> web.evaluateJavascript(code, null));
     }
 
+    static volatile boolean dlBusy = false;
+
+    // every download goes to its own file, and only one runs at a time: a second download (the update sheet shown again
+    // on resume) used to overwrite the file the installer was still reading, and Android answered "App not installed"
     void downloadWeb(final String urls) {
-        if (urls == null || urls.trim().isEmpty()) return;
+        if (urls == null || urls.trim().isEmpty() || dlBusy) return;
+        dlBusy = true;
         new Thread(() -> {
-            File out = new File(getExternalFilesDir(null), "LunarCycle-update.apk");
-            String url = "";
-            for (String u : urls.split("\n")) {
-                url = u.trim();
-                if (url.isEmpty()) continue;
-                if (fetchApk(url, out) && newer(out)) {
-                    js("window.mgUpdDone&&mgUpdDone()");
-                    ui.post(() -> install(out));
-                    return;
+            try {
+                File dir = getExternalFilesDir(null);
+                File[] old = dir != null ? dir.listFiles() : null;
+                if (old != null) for (File f : old) if (f.getName().startsWith("LunarCycle-") && f.getName().endsWith(".apk")) f.delete();
+                File out = new File(dir, "LunarCycle-" + System.currentTimeMillis() + ".apk");
+                String url = "";
+                for (String u : urls.split("\n")) {
+                    url = u.trim();
+                    if (url.isEmpty()) continue;
+                    if (fetchApk(url, out) && newer(out)) {
+                        getSharedPreferences("mg", MODE_PRIVATE).edit().putLong("instAt", System.currentTimeMillis()).apply();
+                        js("window.mgUpdDone&&mgUpdDone()");
+                        ui.post(() -> install(out));
+                        return;
+                    }
                 }
+                js("window.mgUpdErr&&mgUpdErr(" + JSONObject.quote(url) + ")");
+            } finally {
+                dlBusy = false;
             }
-            js("window.mgUpdErr&&mgUpdErr(" + JSONObject.quote(url) + ")");
         }).start();
     }
 
@@ -522,10 +536,11 @@ public class MainActivity extends Activity {
         try {
             android.content.pm.PackageInfo pi = getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
             if (pi == null) return false;
+            if (!getPackageName().equals(pi.packageName)) return false;
             long vc = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
             return vc > BuildConfig.VERSION_CODE;
         } catch (Exception e) {
-            return true;
+            return false;
         }
     }
 
