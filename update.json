@@ -1,12 +1,12 @@
 {
- "versionCode": 1028,
- "versionName": "v131",
- "apk": "https://github.com/meisamodin/mah-ghasi/releases/download/apk-1028/LunarCycle.apk",
+ "versionCode": 1029,
+ "versionName": "v132",
+ "apk": "https://github.com/meisamodin/mah-ghasi/releases/download/apk-1029/LunarCycle.apk",
  "mirrors": [
   "https://cdn.jsdelivr.net/gh/meisamodin/mah-ghasi@dl/LunarCycle.apk",
   "https://raw.githubusercontent.com/meisamodin/mah-ghasi/dl/LunarCycle.apk"
  ],
- "notes": "در بارداری: پیام هر هفته با اندازه‌ی جنین و یادآور مراقبت‌ها و آزمایش‌ها (برای همسر هم)\nاعلان وقتی پریود ۳ و ۷ روز عقب افتاد\nاعلان روز قبل و روز موعد آمپول، حلقه، پچ، IUD و ایمپلنت",
+ "notes": "سنجش خونریزی سنگین (امتیاز PBAC) با راهنمای وقت مراجعه به پزشک\nانبار نوار و تامپون: اگه برای پریود بعدی کم داشته باشی ۳ روز قبلش خبرت می‌کنه\nیادداشت برای پریود بعدی: روز اول پریود به‌صورت اعلان نشونت می‌ده\nدقت پیش‌بینی من: پیش‌بینی‌ها در هر دوره چند روز اختلاف داشتن\nمرور سال من: خلاصه‌ی ۱۲ ماه اخیر با امکان اشتراک‌گذاری",
  "force": true,
- "size": 2860136
+ "size": 2866204
 }
