@@ -15,6 +15,13 @@ android {
         buildConfigField "String", "UPDATE_URL2", "\"https://meisamodin.github.io/mah-ghasi/update.json\""
     }
     buildFeatures { buildConfig true }
+    // direct: the website's APK with its own updater; market: Bazaar / Myket (no install-packages permission, no
+    // updater — the store updates it; the developer shown in About)
+    flavorDimensions 'store'
+    productFlavors {
+        direct { dimension 'store'; buildConfigField "boolean", "MARKET", "false" }
+        market { dimension 'store'; buildConfigField "boolean", "MARKET", "true" }
+    }
     signingConfigs {
         release {
             storeFile file(System.getenv("KS_FILE") ?: "release.jks")

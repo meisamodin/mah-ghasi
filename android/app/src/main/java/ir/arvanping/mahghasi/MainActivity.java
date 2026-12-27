@@ -459,6 +459,10 @@ public class MainActivity extends Activity {
     }
 
     void checkUpdate(final boolean manual) {
+        if (BuildConfig.MARKET) { // the store build: updates come from the store
+            if (manual) toast("به‌روزرسانی‌ها از طریق همین فروشگاه می‌رسند");
+            return;
+        }
         SharedPreferences sp = getSharedPreferences("mg", MODE_PRIVATE);
         if (!manual && System.currentTimeMillis() - sp.getLong("lastCheck", 0) < 60 * 1000L) return;
         if (!manual && (dlBusy || System.currentTimeMillis() - sp.getLong("instAt", 0) < 3 * 60 * 1000L)) return; // an update is downloading or the installer is open
@@ -673,6 +677,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean pxOk() {
             return true;
+        }
+
+        @JavascriptInterface
+        public boolean isMarket() {
+            return BuildConfig.MARKET;
         }
 
         @JavascriptInterface
